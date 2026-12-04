@@ -512,7 +512,7 @@ main {
 
   .skills-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 16px;
     list-style: none;
   }
@@ -520,28 +520,32 @@ main {
   .skills-item {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 20px 12px;
-    text-align: center;
-    font-size: 18px;
-    border: 1px solid color-mix(in srgb, var(--orange) 40%, transparent);
+    gap: 9px;
+    padding: 20px;
+    border: 1px solid color-mix(in srgb, var(--orange) 28%, transparent);
     border-radius: 12px;
-    background: color-mix(in srgb, var(--orange) 8%, transparent);
+    background: color-mix(in srgb, var(--orange) 5%, transparent);
     transition:
+      border-color 0.3s ease,
       box-shadow 0.3s ease,
       transform 0.3s ease;
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.5;
+    }
   }
 
   .skills-item:hover {
-    box-shadow: 0 0 14px color-mix(in srgb, var(--orange) 45%, transparent);
-    transform: translateY(-3px);
-  }
-
-  .skills-icon {
-    font-family: var(--font-display);
-    font-size: 52px;
+    border-color: color-mix(in srgb, var(--orange) 55%, transparent);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--orange) 12%, transparent);
+    transform: translateY(-2px);
   }
 }
 
@@ -884,9 +888,12 @@ html[data-theme="dark"] .theme-toggle__icon--moon {
 
 /* Tras revelar, el lift de hover de cards/skills/stack sigue vivo. */
 .js .project-card.reveal.is-visible:hover,
-.js .skills-item.reveal.is-visible:hover,
 .js .stack-card.reveal.is-visible:hover {
   transform: translateY(-3px);
+}
+
+.js .skills-item.reveal.is-visible:hover {
+  transform: translateY(-2px);
 }
 
 /* La polaroid de Sobre mí ya rota: el reveal compone la rotación
@@ -1151,17 +1158,19 @@ html[data-theme="dark"] .theme-toggle__icon--moon {
     }
 
     .skills-list {
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
       gap: 12px;
     }
 
     .skills-item {
-      font-size: 15px;
-      padding: 16px 10px;
-    }
+      padding: 16px;
 
-    .skills-icon {
-      font-size: 42px;
+      h3 {
+        font-size: 18px;
+      }
+
+      p {
+        font-size: 15px;
+      }
     }
   }
 
