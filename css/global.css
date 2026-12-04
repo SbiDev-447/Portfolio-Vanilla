@@ -76,12 +76,12 @@
   --green: #b7cc85;
   --orange: #e0c15a;
   --cream: #171a1b;
-  --ink: #f3f6f9;
+  --ink: #d0d5d8;
   --grid-color: rgb(243 246 249 / 0.07);
-  --hover-bg: #f3f6f9;
+  --hover-bg: #d0d5d8;
   --hover-color: #06080f;
   --btn-shadow: 0 0 14px rgb(243 246 249 / 0.18);
-  --end-bg: #fdfefe;
+  --end-bg: #d8dcdd;
   --end-grid-line: rgb(6 8 15 / 0.1);
   --end-title-color: #06080f;
   /* Sombra del polaroid: negro invisible sobre fondo oscuro → glow claro */
