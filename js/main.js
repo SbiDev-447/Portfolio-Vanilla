@@ -101,6 +101,51 @@ function initScrollspy() {
   }
 }
 
+/* ============ Mobile navigation ============ */
+function initMobileNav() {
+  const nav = document.querySelector(".site-nav");
+  const button = nav?.querySelector(".nav-toggle");
+  if (!nav || !button) return;
+
+  const mobileQuery = window.matchMedia("(max-width: 480px)");
+
+  function setOpen(open, returnFocus = false) {
+    nav.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute(
+      "aria-label",
+      open ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+    );
+    if (returnFocus) button.focus();
+  }
+
+  button.addEventListener("click", () => {
+    setOpen(button.getAttribute("aria-expanded") !== "true");
+  });
+
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest(".nav-item")) setOpen(false);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (mobileQuery.matches && !nav.contains(event.target)) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (
+      mobileQuery.matches &&
+      event.key === "Escape" &&
+      nav.classList.contains("is-open")
+    ) {
+      setOpen(false, true);
+    }
+  });
+
+  mobileQuery.addEventListener("change", (event) => {
+    if (!event.matches) setOpen(false);
+  });
+}
+
 /* ============ Módulo: Reveal ============
    Fade+slide con un observer único para todos los elementos .reveal.
    Solo pinta con html.js (guard anti-FOUC del head); con
@@ -327,6 +372,7 @@ function initProjectsMarquee() {
    junto con el resto de elementos .reveal. */
 document.addEventListener("DOMContentLoaded", () => {
   initScrollspy();
+  initMobileNav();
 
   initProjectsMarquee();
 

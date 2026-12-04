@@ -160,6 +160,68 @@ nav {
   backdrop-filter: blur(8px);
   z-index: 9999;
 
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .nav-toggle:hover {
+    color: var(--hover-color);
+    background: var(--hover-bg);
+  }
+
+  .nav-toggle:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+  }
+
+  .nav-toggle__icon {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 20px;
+
+    span {
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+    }
+  }
+
+  &.is-open .nav-toggle__icon span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  &.is-open .nav-toggle__icon span:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.is-open .nav-toggle__icon span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
   .nav-item {
     font-family: var(--font-display);
     font-size: 18px;
@@ -953,9 +1015,7 @@ html[data-theme="dark"] .theme-toggle__icon--moon {
 /* --- ≤768 --- */
 @media (max-width: 768px) {
   nav {
-    display: grid;
-    /* una sola fila aunque la pantalla sea angosta */
-    grid-template-columns: repeat(5, 1fr);
+    display: flex;
     gap: 4px;
     padding: 4px;
     /* Reserva 136px (12 margen + 44 botón + 12 respiro): con el nav
@@ -963,6 +1023,13 @@ html[data-theme="dark"] .theme-toggle__icon--moon {
        En ≤632 la pill pasa a anclarse a la izquierda (regla propia)
        y este tope de 560px solo aplica en tablets 633-768. */
     width: min(calc(100% - 136px), 560px);
+
+    .nav-links {
+      display: grid;
+      flex: 1;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
 
     .nav-item {
       font-size: clamp(13px, 2.6vw, 16px);
@@ -1063,12 +1130,8 @@ html[data-theme="dark"] .theme-toggle__icon--moon {
   }
 }
 
-/* --- ≤632: la pill se ancla a la izquierda ---
-   En este rango el nav estaba limitado por la reserva de 136px centrada:
-   a 390px quedaban celdas de ~34px y "Proyectos" no cabía ni a 10px.
-   La pill ocupa todo el ancho disponible (12px de margen izq + 12px de
-   respiro con el botón del tema a la derecha): ~86px reales de ancho
-   extra, sin tocar la estructura ni el botón flotante. */
+/* --- ≤632: nav aligns left and leaves room for the fixed theme toggle.
+   The five-link row remains in use from 481px through 632px. */
 @media (max-width: 632px) {
   nav {
     width: calc(100% - 80px);
@@ -1089,30 +1152,51 @@ html[data-theme="dark"] .theme-toggle__icon--moon {
     --grid-size: 40px;
   }
 
-  /* Pill aún más baja (~40px): centro ~29px → top del botón 12px */
+  /* The mobile nav remains clear of the fixed theme toggle. */
   .theme-toggle {
     top: 12px;
   }
 
   nav {
-    display: grid;
-    /* una sola fila aunque la pantalla sea angosta */
-    grid-template-columns: repeat(5, 1fr);
-    gap: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     padding: 4px;
-    /* Hereda el anclaje izquierdo de ≤632 (width calc 100% - 80px,
-       margen 12px izq); la tipografía sigue siendo la variable crítica:
-       son 5 celdas unifila, y la mayor es "Proyectos" (4.5px por 1px de
-       font). Con este ancho entran 10px fluido desde ~380px; por debajo
-       (360 legacy) queda justa. */
-    width: calc(100% - 80px);
+    width: fit-content;
+    max-width: calc(100vw - 80px);
     margin: 10px 0 0 12px;
+    border-radius: 14px;
+
+    .nav-links {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding-top: 4px;
+    }
+
+    &.is-open {
+      width: min(220px, calc(100vw - 80px));
+    }
 
     .nav-item {
-      font-size: clamp(10px, 2.6vw, 13px);
-      padding: 9px 5px;
-      text-align: center;
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 15px;
+      text-align: left;
     }
+  }
+
+  .js nav .nav-toggle {
+    display: flex;
+  }
+
+  .js nav .nav-links {
+    display: none;
+  }
+
+  .js nav.is-open .nav-links {
+    display: grid;
   }
 
   header {
