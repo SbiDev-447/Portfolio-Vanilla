@@ -10,16 +10,6 @@
 }
 
 @font-face {
-  font-family: "IosevkaTerm Nerd Font";
-  src:
-    url("../fonts/IosevkaTermNerdFont-Regular.woff2") format("woff2"),
-    url("../fonts/IosevkaTermNerdFont-Regular.woff") format("woff");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Roboto Condensed";
   src:
     url("../fonts/Roboto-Condensed.woff2") format("woff2"),
@@ -58,11 +48,11 @@
   --polaroid-shadow: 0 12px 24px rgb(0 0 0 / 0.25), 0 4px 8px rgb(0 0 0 / 0.15);
 
   --font-body: Helvetica, sans-serif;
-  --font-display: "IosevkaTerm Nerd Font";
+  --font-display: "Roboto Condensed";
   --font-title: determination;
 
   --nav-height: 80px;
-  --photo-size: 150px;
+  --photo-size: 160px;
   --container-width: 1200px;
   --section-gap: 70px;
   /* separación vertical uniforme entre secciones */
@@ -81,12 +71,9 @@
   --hover-bg: #d0d5d8;
   --hover-color: #06080f;
   --btn-shadow: 0 0 14px rgb(243 246 249 / 0.18);
-  --end-bg: #d8dcdd;
-  --end-grid-line: rgb(6 8 15 / 0.1);
+  --end-bg: #d0d5d8;
+  --end-grid-line: rgb(6 8 15 / 0.2);
   --end-title-color: #06080f;
-  /* Sombra del polaroid: negro invisible sobre fondo oscuro → glow claro */
-  --polaroid-shadow:
-    0 12px 24px rgb(243 246 249 / 0.12), 0 4px 8px rgb(243 246 249 / 0.08);
 }
 
 /* === Visual mode === */
