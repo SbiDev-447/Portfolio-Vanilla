@@ -487,7 +487,6 @@ main {
     object-fit: cover;
     /* rellena el banner sin deformar, recortando lo que sobre */
     border: 1px solid color-mix(in srgb, var(--steel-blue) 35%, transparent);
-    border-radius: 10px;
   }
 
   .project-title {
